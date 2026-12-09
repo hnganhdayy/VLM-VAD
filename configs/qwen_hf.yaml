@@ -1,0 +1,15 @@
+# Direct PyTorch/Transformers research configuration; CUDA recommended.
+# Use an explicit Hugging Face commit revision for a frozen experiment.
+backend: huggingface
+vision_model: Qwen/Qwen2.5-VL-3B-Instruct
+text_model: Qwen/Qwen2.5-7B-Instruct
+vision_revision: main
+text_revision: main
+load_in_4bit: true
+segment_seconds: 8
+frames_per_segment: 8
+image_size: 448
+context_radius: 1
+smoothing_window: 3
+score_prompt: taxonomy
+seed: 42

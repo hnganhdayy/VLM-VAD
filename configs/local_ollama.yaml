@@ -1,0 +1,11 @@
+# Lightweight local smoke tests. This is not a reproduced paper baseline.
+backend: ollama
+base_url: http://127.0.0.1:11434
+vision_model: qwen2.5vl:3b
+text_model: qwen2.5:3b
+segment_seconds: 8
+frames_per_segment: 4
+context_radius: 1
+smoothing_window: 3
+score_prompt: taxonomy
+seed: 42

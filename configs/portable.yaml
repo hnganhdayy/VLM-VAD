@@ -1,0 +1,14 @@
+# Optional isolated portable Ollama started by scripts/start_ollama.ps1.
+backend: ollama
+base_url: http://127.0.0.1:11435
+vision_model: qwen2.5vl:3b
+text_model: qwen2.5:3b
+segment_seconds: 8
+frames_per_segment: 4
+image_size: 640
+context_radius: 1
+smoothing_window: 3
+threshold: 0.65
+seed: 42
+max_new_tokens: 512
+num_ctx: 8192
