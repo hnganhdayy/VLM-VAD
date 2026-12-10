@@ -1,11 +1,14 @@
 """Repair local paths after extracting the Windows environment snapshot."""
 
 from pathlib import Path
+import re
 
 
 def repair(root):
     root = Path(root).resolve()
     candidates = list((root / ".runtime/python").glob("cpython-*/python.exe"))
+    versioned = [p for p in candidates if re.match(r"cpython-\d+\.\d+\.\d+-", p.parent.name)]
+    candidates = versioned or candidates
     if len(candidates) != 1:
         raise ValueError("Expected one bundled Python installation")
     config = root / ".venv/pyvenv.cfg"
