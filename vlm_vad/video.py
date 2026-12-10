@@ -1,5 +1,4 @@
 import math
-from pathlib import Path
 import cv2
 from PIL import Image
 
@@ -11,8 +10,13 @@ def inspect_video(path):
         ok, frame = cap.read()
         if not ok or not math.isfinite(fps) or fps <= 0 or not math.isfinite(count) or count < 1:
             raise ValueError(f"Unreadable video: {path}")
-        return {"fps": fps, "frame_count": int(count), "duration": count / fps,
-                "width": frame.shape[1], "height": frame.shape[0]}
+        return {
+            "fps": fps,
+            "frame_count": int(count),
+            "duration": count / fps,
+            "width": frame.shape[1],
+            "height": frame.shape[0],
+        }
     finally:
         cap.release()
 
@@ -23,11 +27,13 @@ def sample_segment(path, start, end, count, max_size):
     try:
         fps, total = cap.get(cv2.CAP_PROP_FPS), int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         # Evenly sample actual frame indices, avoiding duplicate frames in short segments.
-        first, last = max(0, math.ceil(start*fps)), min(total-1, math.ceil(end*fps)-1)
+        first, last = max(0, math.ceil(start * fps)), min(total - 1, math.ceil(end * fps) - 1)
         if last < first:
             raise ValueError(f"Empty segment at {start}s")
-        n = min(count, last-first+1)
-        indices = [first + min(last-first, int((i+.5)*(last-first+1)/n)) for i in range(n)]
+        n = min(count, last - first + 1)
+        indices = [
+            first + min(last - first, int((i + 0.5) * (last - first + 1) / n)) for i in range(n)
+        ]
         for index in indices:
             cap.set(cv2.CAP_PROP_POS_FRAMES, index)
             ok, frame = cap.read()

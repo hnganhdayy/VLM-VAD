@@ -27,6 +27,20 @@ class Config:
     score_prompt: str = "taxonomy"
 
     def validate(self):
+        for name in (
+            "frames_per_segment",
+            "image_size",
+            "context_radius",
+            "smoothing_window",
+            "seed",
+            "max_new_tokens",
+            "num_ctx",
+        ):
+            if type(getattr(self, name)) is not int:
+                raise ValueError(f"{name} must be an integer")
+        for name in ("allow_remote", "load_in_4bit"):
+            if type(getattr(self, name)) is not bool:
+                raise ValueError(f"{name} must be a boolean")
         if self.backend not in ("ollama", "openai", "huggingface"):
             raise ValueError("backend must be ollama, openai or huggingface")
         if not self.vision_model.strip() or not self.text_model.strip():
@@ -43,7 +57,14 @@ class Config:
             raise ValueError("Unknown prompt preset")
         if self.backend != "huggingface":
             url = urlparse(self.base_url)
-            if url.scheme not in ("http", "https") or not url.hostname or url.username or url.password or url.query or url.fragment:
+            if (
+                url.scheme not in ("http", "https")
+                or not url.hostname
+                or url.username
+                or url.password
+                or url.query
+                or url.fragment
+            ):
                 raise ValueError("base_url must be an HTTP(S) endpoint without credentials/query")
             if url.hostname not in ("127.0.0.1", "localhost", "::1") and not self.allow_remote:
                 raise ValueError("Set allow_remote: true to send frames to a remote model server")
@@ -57,4 +78,8 @@ def load_config(path):
     values = yaml.safe_load(Path(path).read_text("utf-8")) or {}
     if not isinstance(values, dict):
         raise ValueError("Config must be a YAML mapping")
-    return Config(**values).validate()
+    try:
+        config = Config(**values)
+    except TypeError as exc:
+        raise ValueError(f"Unknown config field: {exc}") from exc
+    return config.validate()

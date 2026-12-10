@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vision-group-vlm-vad"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reproducible training-free video anomaly detection research pipeline"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "opencv-python-headless>=4.10,<5", "httpx>=0.27,<1", "PyYAML>=6,<7", "scikit-learn>=1.5,<2", "Pillow>=10,<13"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = ["pytest>=8,<10", "ruff==0.17.6"]
 plot = ["matplotlib>=3.9,<4"]
 hf = ["torch>=2.5", "transformers>=4.51,<5", "accelerate>=1.2", "bitsandbytes>=0.45"]
 
@@ -26,3 +26,10 @@ vlm_vad = ["prompts/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

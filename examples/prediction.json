@@ -1,0 +1,121 @@
+{
+  "video_id": "video",
+  "complete": true,
+  "metadata": {
+    "fps": 12.0,
+    "frame_count": 144,
+    "duration": 12.0,
+    "width": 480,
+    "height": 270
+  },
+  "config": {
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11435",
+    "vision_model": "qwen2.5vl:3b",
+    "text_model": "qwen2.5:3b",
+    "vision_revision": "main",
+    "text_revision": "main",
+    "load_in_4bit": true,
+    "allow_remote": false,
+    "segment_seconds": 8,
+    "frames_per_segment": 4,
+    "image_size": 640,
+    "context_radius": 1,
+    "smoothing_window": 3,
+    "threshold": 0.65,
+    "seed": 42,
+    "max_new_tokens": 512,
+    "num_ctx": 8192,
+    "caption_prompt": "caption",
+    "score_prompt": "taxonomy"
+  },
+  "scores_fingerprint": "93f25ff0d0c51d725dc3be9e3e68f21978638090514fd4a9c0cc8782d44d57b8",
+  "segments": [
+    {
+      "index": 0,
+      "start": 0,
+      "end": 8,
+      "frame_indices": [
+        12,
+        36,
+        60,
+        84
+      ],
+      "frame_times": [
+        1.0,
+        3.0,
+        5.0,
+        7.0
+      ],
+      "caption": "The video frames depict a simple animation of a blue truck driving on a road. The road is marked with white dashed lines, and the truck is positioned in the center of the road. The text \"SYNTHETIC ENGINEERING TEST\" is displayed at the top of each frame. The truck appears to be moving forward, and the road remains static throughout the sequence. The animation is minimalistic, focusing solely on the truck's movement and the road's markings.",
+      "generation": {
+        "text": "The video frames depict a simple animation of a blue truck driving on a road. The road is marked with white dashed lines, and the truck is positioned in the center of the road. The text \"SYNTHETIC ENGINEERING TEST\" is displayed at the top of each frame. The truck appears to be moving forward, and the road remains static throughout the sequence. The animation is minimalistic, focusing solely on the truck's movement and the road's markings.",
+        "seconds": 6.813000000009197,
+        "usage": {
+          "prompt_eval_count": 4270,
+          "eval_count": 95,
+          "load_duration": 3283031600
+        }
+      },
+      "raw_score": 0.0,
+      "category": "Normal",
+      "reason": "The video frames depict a simple animation of a blue truck driving on a road with static road markings. There are no visible incidents or anomalies, and the animation is minimalistic focusing solely on the truck's movement and the road's markings.",
+      "score_attempts": [
+        {
+          "text": "{\"score\":0.0,\"category\":\"Normal\",\"reason\":\"The video frames depict a simple animation of a blue truck driving on a road with static road markings. There are no visible incidents or anomalies, and the animation is minimalistic focusing solely on the truck's movement and the road's markings.\"}",
+          "seconds": 2.4679999999934807,
+          "usage": {
+            "prompt_eval_count": 625,
+            "eval_count": 62,
+            "load_duration": 1796672700
+          }
+        }
+      ],
+      "score": 0.0
+    },
+    {
+      "index": 1,
+      "start": 8,
+      "end": 12.0,
+      "frame_indices": [
+        102,
+        114,
+        126,
+        138
+      ],
+      "frame_times": [
+        8.5,
+        9.5,
+        10.5,
+        11.5
+      ],
+      "caption": "The video frames depict a simple animation of a blue truck driving on a road. The road is marked with white dashed lines, and the truck is positioned in the center of the road. The text \"SYNTHETIC ENGINEERING TEST\" is displayed at the top of the frames. The truck appears to be moving forward, and the road remains static throughout the sequence. The animation is minimalistic, focusing solely on the truck's movement and the road's markings.",
+      "generation": {
+        "text": "The video frames depict a simple animation of a blue truck driving on a road. The road is marked with white dashed lines, and the truck is positioned in the center of the road. The text \"SYNTHETIC ENGINEERING TEST\" is displayed at the top of the frames. The truck appears to be moving forward, and the road remains static throughout the sequence. The animation is minimalistic, focusing solely on the truck's movement and the road's markings.",
+        "seconds": 3.312999999994645,
+        "usage": {
+          "prompt_eval_count": 4272,
+          "eval_count": 95,
+          "load_duration": 2437700
+        }
+      },
+      "raw_score": 0.0,
+      "category": "Normal",
+      "reason": "The video frames depict a simple animation of a blue truck driving on a road with static road markings. There are no visible incidents or anomalies, and the animation is minimalistic, focusing solely on the truck's movement and the road's markings. No evidence of any of the listed anomaly classes is present.",
+      "score_attempts": [
+        {
+          "text": "{\n  \"score\": 0.0,\n  \"category\": \"Normal\",\n  \"reason\": \"The video frames depict a simple animation of a blue truck driving on a road with static road markings. There are no visible incidents or anomalies, and the animation is minimalistic, focusing solely on the truck's movement and the road's markings. No evidence of any of the listed anomaly classes is present.\"\n}",
+          "seconds": 0.6570000000065193,
+          "usage": {
+            "prompt_eval_count": 625,
+            "eval_count": 84,
+            "load_duration": 2107200
+          }
+        }
+      ],
+      "score": 0.0
+    }
+  ],
+  "events": [],
+  "evaluation_protocol": "offline"
+}

@@ -25,3 +25,7 @@ checkpoints/
 *.pth
 *.log
 *.zip
+.packaging/
+.ruff_cache/
+!examples/*.webm
+!examples/*.mp4

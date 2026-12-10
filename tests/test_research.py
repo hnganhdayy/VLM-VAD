@@ -11,18 +11,26 @@ from vlm_vad.evaluation import evaluate_manifest
 
 class TestBackend:
     __test__ = False
+
     def __init__(self, fail_at=None):
         self.calls = 0
         self.fail_at = fail_at
+
     def identity(self, kind):
         return {"model": "unit-test-only", "kind": kind}
+
     def release(self):
         pass
+
     def generate(self, kind, prompt, **kwargs):
         self.calls += 1
         if self.calls == self.fail_at:
             raise RuntimeError("simulated interruption")
-        text = "A stationary geometric shape." if kind == "vision" else json.dumps({"score": .2, "category": "Normal", "reason": "No observed anomaly."})
+        text = (
+            "A stationary geometric shape."
+            if kind == "vision"
+            else json.dumps({"score": 0.2, "category": "Normal", "reason": "No observed anomaly."})
+        )
         return {"text": text, "seconds": 0, "usage": {}}
 
 
@@ -48,7 +56,7 @@ def test_pipeline_resume_and_configuration_guard(video, tmp_path):
     backend = TestBackend()
     assert run(video, config, output, resume=True, backend=backend)["status"] == "completed"
     assert backend.calls == 3
-    np.testing.assert_allclose(np.load(output / "predictions/test.npy"), .2)
+    np.testing.assert_allclose(np.load(output / "predictions/test.npy"), 0.2)
     cached = TestBackend()
     run(video, config, output, resume=True, backend=cached)
     assert cached.calls == 0
@@ -60,10 +68,22 @@ def test_caption_reuse(video, tmp_path):
     config = replace(Config(), segment_seconds=1)
     run(video, config, tmp_path / "first", backend=TestBackend())
     backend = TestBackend()
-    run(video, replace(config, score_prompt="generic"), tmp_path / "second", captions_from=tmp_path / "first", backend=backend)
+    run(
+        video,
+        replace(config, score_prompt="generic"),
+        tmp_path / "second",
+        captions_from=tmp_path / "first",
+        backend=backend,
+    )
     assert backend.calls == 2
     with pytest.raises(ValueError, match="reuse rejected"):
-        run(video, replace(config, frames_per_segment=2), tmp_path / "third", captions_from=tmp_path / "first", backend=backend)
+        run(
+            video,
+            replace(config, frames_per_segment=2),
+            tmp_path / "third",
+            captions_from=tmp_path / "first",
+            backend=backend,
+        )
 
 
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), -1, 2, True])
@@ -77,15 +97,38 @@ def test_normal_confidence_is_not_anomaly_severity():
         parse_score('{"score":0.95,"category":"Normal","reason":"Ordinary activity"}')
 
 
+def test_score_stage_rejects_modified_video(video, tmp_path):
+    from pathlib import Path
+
+    config = replace(Config(), segment_seconds=1)
+    output = tmp_path / "staged"
+    run(video, config, output, stage="caption", backend=TestBackend())
+    with Path(video[0]["video_path"]).open("ab") as stream:
+        stream.write(b"changed")
+    backend = TestBackend()
+    with pytest.raises(ValueError, match="Source video changed"):
+        run(video, config, output, resume=True, stage="score", backend=backend)
+    assert backend.calls == 0
+    assert not (output / ".running.lock").exists()
+
+
+@pytest.mark.parametrize(
+    "kwargs", [{"frames_per_segment": 2.5}, {"allow_remote": "false"}, {"smoothing_window": True}]
+)
+def test_config_types(kwargs):
+    with pytest.raises(ValueError):
+        Config(**kwargs).validate()
+
+
 def test_metrics_and_frame_boundaries():
     assert evaluate([0, 0, 1, 1], [0, 0, 1, 1])["roc_auc"] == 1
     with pytest.raises(ValueError):
-        evaluate([0, 0], [.1, .2])
-    segments = [{"start": 0, "end": .5, "score": .1}, {"start": .5, "end": 1, "score": .9}]
-    np.testing.assert_allclose(frame_scores(segments, 4, 4), [.1, .1, .9, .9])
+        evaluate([0, 0], [0.1, 0.2])
+    segments = [{"start": 0, "end": 0.5, "score": 0.1}, {"start": 0.5, "end": 1, "score": 0.9}]
+    np.testing.assert_allclose(frame_scores(segments, 4, 4), [0.1, 0.1, 0.9, 0.9])
     with pytest.raises(ValueError, match="cover"):
         frame_scores(segments[:1], 4, 4)
-    assert smooth([0, 1, 0], 3) == [.5, 1/3, .5]
+    assert smooth([0, 1, 0], 3) == [0.5, 1 / 3, 0.5]
 
 
 def test_global_evaluation_keeps_single_class_videos(tmp_path):
@@ -94,7 +137,9 @@ def test_global_evaluation_keeps_single_class_videos(tmp_path):
         np.save(tmp_path / f"{name}.npy", labels)
         (tmp_path / f"{name}.avi").touch()
     manifest = tmp_path / "manifest.csv"
-    manifest.write_text("video_id,video_path,label_path,split\nnormal,normal.avi,normal_labels.npy,test\nanomaly,anomaly.avi,anomaly_labels.npy,test\n")
+    manifest.write_text(
+        "video_id,video_path,label_path,split\nnormal,normal.avi,normal_labels.npy,test\nanomaly,anomaly.avi,anomaly_labels.npy,test\n"
+    )
     result = evaluate_manifest(manifest, tmp_path, tmp_path / "metrics.json")
     assert result["videos"] == 2 and result["frames"] == 4 and result["roc_auc"] == 1
     np.save(tmp_path / "anomaly.npy", [1])
@@ -102,7 +147,10 @@ def test_global_evaluation_keeps_single_class_videos(tmp_path):
         evaluate_manifest(manifest, tmp_path, tmp_path / "bad.json")
 
 
-@pytest.mark.parametrize("kwargs", [{"base_url": "https://example.com"}, {"smoothing_window": 2}, {"frames_per_segment": 0}])
+@pytest.mark.parametrize(
+    "kwargs",
+    [{"base_url": "https://example.com"}, {"smoothing_window": 2}, {"frames_per_segment": 0}],
+)
 def test_invalid_config(kwargs):
     with pytest.raises(ValueError):
         Config(**kwargs).validate()
@@ -111,12 +159,21 @@ def test_invalid_config(kwargs):
 def test_ucf_annotation_indexing():
     import importlib.util
     from pathlib import Path
-    path = Path(__file__).resolve().parents[1] / 'scripts/prepare_ucf_labels.py'
-    spec = importlib.util.spec_from_file_location('ucf_labels', path)
+
+    path = Path(__file__).resolve().parents[1] / "scripts/prepare_ucf_labels.py"
+    spec = importlib.util.spec_from_file_location("ucf_labels", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    for tokens, convention in ((['1', '2'], 'one-based-inclusive'), (['0', '1'], 'zero-based-inclusive'), (['0', '2'], 'zero-based-half-open')):
-        np.testing.assert_array_equal(module.intervals_to_labels(tokens, 4, convention), [1, 1, 0, 0])
-    np.testing.assert_array_equal(module.intervals_to_labels(['-1', '-1'], 4, 'one-based-inclusive'), [0, 0, 0, 0])
+    for tokens, convention in (
+        (["1", "2"], "one-based-inclusive"),
+        (["0", "1"], "zero-based-inclusive"),
+        (["0", "2"], "zero-based-half-open"),
+    ):
+        np.testing.assert_array_equal(
+            module.intervals_to_labels(tokens, 4, convention), [1, 1, 0, 0]
+        )
+    np.testing.assert_array_equal(
+        module.intervals_to_labels(["-1", "-1"], 4, "one-based-inclusive"), [0, 0, 0, 0]
+    )
     with pytest.raises(ValueError):
-        module.intervals_to_labels(['0', '5'], 4, 'zero-based-half-open')
+        module.intervals_to_labels(["0", "5"], 4, "zero-based-half-open")

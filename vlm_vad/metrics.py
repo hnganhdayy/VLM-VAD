@@ -17,13 +17,18 @@ def evaluate(labels, scores):
     labels, scores = validate_vectors(labels, scores)
     if len(np.unique(labels)) < 2:
         raise ValueError("ROC-AUC requires both normal and anomalous frames")
-    return {"roc_auc": float(roc_auc_score(labels, scores)), "average_precision": float(average_precision_score(labels, scores)),
-            "frames":len(labels), "positive_frames":int(labels.sum()), "positive_ratio":float(labels.mean())}
+    return {
+        "roc_auc": float(roc_auc_score(labels, scores)),
+        "average_precision": float(average_precision_score(labels, scores)),
+        "frames": len(labels),
+        "positive_frames": int(labels.sum()),
+        "positive_ratio": float(labels.mean()),
+    }
 
 
 def smooth(scores, window):
     radius = window // 2
-    return [float(np.mean(scores[max(0, i-radius):i+radius+1])) for i in range(len(scores))]
+    return [float(np.mean(scores[max(0, i - radius) : i + radius + 1])) for i in range(len(scores))]
 
 
 def frame_scores(segments, fps, count, key="score"):
@@ -45,11 +50,19 @@ def temporal_events(segments, threshold):
     for s in segments:
         if s["score"] < threshold:
             continue
-        if result and abs(result[-1]["end"]-s["start"]) < 1e-6:
+        if result and abs(result[-1]["end"] - s["start"]) < 1e-6:
             event = result[-1]
             event["end"] = s["end"]
             if s["score"] > event["peak_score"]:
                 event.update(peak_score=s["score"], category=s["category"], reason=s["reason"])
         else:
-            result.append({"start":s["start"], "end":s["end"], "peak_score":s["score"], "category":s["category"], "reason":s["reason"]})
+            result.append(
+                {
+                    "start": s["start"],
+                    "end": s["end"],
+                    "peak_score": s["score"],
+                    "category": s["category"],
+                    "reason": s["reason"],
+                }
+            )
     return result

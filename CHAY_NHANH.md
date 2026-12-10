@@ -35,8 +35,8 @@ Nếu muốn dùng nút Run của PyCharm: chọn script `scripts/demo.py`, Para
 - Bộ tính AUC/AP: `vlm_vad/metrics.py` và `evaluation.py`.
 - Ablation, chạy nhiều video, nhãn UCF và GitHub: xem `README.md`.
 
-Muốn biết độ chính xác phải có video và nhãn thật. Chương trình không tự tạo nhãn để báo AUC đẹp. Nhánh Hugging Face và các benchmark lớn chưa được chạy kiểm chứng trong lần bàn giao này.
+Muốn biết độ chính xác phải có video và nhãn thật. Nhánh Hugging Face và các benchmark lớn chưa được chạy kiểm chứng trong lần bàn giao này.
 
 ## Gửi cho người khác
 
-Đưa mã nguồn lên GitHub; `.gitignore` đã bỏ model, môi trường Python, video và kết quả chạy. Người tải làm theo README để cài Python/thư viện/Ollama và tải model. Hai file `.cmd` dành cho bản Windows portable đã chuẩn bị trên máy này; người dùng Ollama cài thông thường dùng `configs/local_ollama.yaml`.
+Code và demo nằm trên trang chính GitHub. Model và môi trường Python được đóng gói trong Releases; xem `docs/DISTRIBUTION.md`. Người tải làm theo README để cài Python/thư viện/Ollama và tải model. Hai file `.cmd` dành cho bản Windows portable đã chuẩn bị trên máy này; người dùng Ollama cài thông thường dùng `configs/local_ollama.yaml`.
