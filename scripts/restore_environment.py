@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import subprocess
 
 
 def repair(root):
@@ -11,6 +12,11 @@ def repair(root):
     candidates = versioned or candidates
     if len(candidates) != 1:
         raise ValueError("Expected one bundled Python installation")
+    # uv's Windows launcher embeds the original Python path. Recreate just the
+    # venv launchers with the bundled interpreter; installed packages are kept.
+    subprocess.run(
+        [str(candidates[0]), "-m", "venv", "--without-pip", str(root / ".venv")], check=True
+    )
     config = root / ".venv/pyvenv.cfg"
     lines = config.read_text("utf-8").splitlines()
     lines = [
