@@ -20,9 +20,13 @@ Muốn chạy bằng Python trong PyCharm:
 
 Xem [CHAY_NHANH.md](CHAY_NHANH.md) để chọn interpreter và thay video.
 
+## Chạy trên Ubuntu / WSL 2
+
+Xem [UBUNTU.md](UBUNTU.md) để cài từ đầu, cấu hình Ollama và chạy video thật. Máy đã cấu hình trên ổ E có thể dùng `bash scripts/run_ubuntu.sh --video data/video_test.mp4`.
+
 ## Tải bản đầy đủ
 
-[GitHub Releases](https://github.com/hnganhdayy/VLM-VAD/releases) chứa bộ Windows gồm code, Python, thư viện, Ollama, hai model và demo. Bộ tải chia thành nhiều phần; tải đủ các phần rồi làm theo `RESTORE.ps1` và hướng dẫn đi kèm. Repo hiện để Private nên cần tài khoản có quyền truy cập.
+[GitHub Releases](https://github.com/hnganhdayy/VLM-VAD/releases) chứa bộ Windows gồm code, Python, thư viện, Ollama, hai model và demo. Bộ tải chia thành nhiều phần; tải đủ các phần rồi làm theo `RESTORE.ps1` và hướng dẫn đi kèm.
 
 Code vẫn có thể tải riêng bằng **Code → Download ZIP** hoặc `git clone`. Bộ đầy đủ lớn vì có cả trọng số model. Môi trường đóng gói dành cho Windows x64; hướng dẫn bên dưới dùng để cài mới trên máy khác.
 
