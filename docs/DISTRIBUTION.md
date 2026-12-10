@@ -2,7 +2,7 @@
 
 Bộ tải trong Releases gồm code, Python 3.12 x64, môi trường thư viện, Ollama portable, model `qwen2.5vl:3b` và `qwen2.5:3b`, clip thử và kết quả mẫu. Không kèm tài khoản đăng nhập, cache tải xuống, cấu hình IDE hoặc video cá nhân.
 
-1. Tải mọi file `VLM-VAD-windows-full.tar.gz.partNNN`, `bundle-manifest.json`, `RESTORE.ps1` và `HUONG_DAN.txt` trong cùng một release, để chung một thư mục.
+1. Tải mọi file `VLM-VAD-windows-full.tar.gz.partNNN`, `VLM-VAD-source.zip`, `bundle-manifest.json`, `RESTORE.ps1` và `HUONG_DAN.txt` trong cùng một release, để chung một thư mục.
 2. Mở PowerShell tại thư mục tải, chạy:
 
 ```powershell
