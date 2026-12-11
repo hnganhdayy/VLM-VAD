@@ -2,26 +2,31 @@
 
 Đề tài NCKH sinh viên năm học 2026 – 2027, nhóm Vision: phát hiện bất thường trong video bằng mô hình Vision-Language, theo hướng training-free (không huấn luyện trên dữ liệu bất thường), dùng VLM/LLM nhỏ chạy local.
 
-Ý tưởng lấy từ LAVAD. Video được cắt thành các đoạn ngắn, mỗi đoạn lấy vài khung hình, VLM mô tả nội dung, LLM chấm điểm bất thường, rồi điểm được làm mịn theo thời gian. Đề tài thử thay các model lớn của LAVAD bằng model nhỏ hơn và so sánh chi phí với hiệu năng.
+Ý tưởng lấy từ LAVAD. Video được cắt thành các đoạn ngắn, mỗi đoạn lấy vài khung hình, VLM mô tả nội dung từng đoạn, LLM dựa trên mô tả (có xét cả đoạn lân cận) để chấm điểm bất thường và gán nhãn, sau đó điểm được làm mịn theo thời gian. Đề tài thay các model lớn của LAVAD bằng model nhỏ (Qwen2.5-VL 3B và Qwen2.5 3B qua Ollama) để xem đánh đổi giữa chi phí và hiệu năng.
 
-Kết quả mỗi lần chạy gồm mô tả từng đoạn, bảng điểm (`predictions/video.csv`), các khoảng thời gian nên xem lại và đồ thị `score.png`.
+Mỗi lần chạy cho ra mô tả từng đoạn, điểm bất thường, các khoảng thời gian nên xem lại và đồ thị `score.png`.
 
 ## Tiến độ
 
-| Nội dung trong đề cương | Tình trạng |
+| Nội dung | Tình trạng |
 | --- | --- |
 | Khung đánh giá AUC mức frame và AP (`vlm_vad/metrics.py`) | Đã làm, có kiểm thử |
-| Pipeline kiểu LAVAD++ với VLM/LLM nhỏ (Qwen2.5-VL 3B, Qwen2.5 3B) | Chạy được bằng Ollama |
-| Prompt mô tả khung hình và phân loại bất thường (`vlm_vad/prompts/`) | Đang làm |
-| So sánh ablation (5 cấu hình) | Có khung chạy, chưa chạy đủ |
-| Đánh giá trên UCF-Crime | Chưa chạy đầy đủ |
-| Tái lập LAVAD từ dữ liệu trung gian của tác giả | Chưa làm |
-| Tái lập VadCLIP bằng đặc trưng CLIP có sẵn | Chưa làm |
-| Dùng điểm LAVAD++ làm nhãn giả để huấn luyện VadCLIP | Chưa làm |
-| Mở rộng sang XD-Violence, thêm âm thanh (tùy chọn) | Chưa làm |
+| Kiểm tra random / oracle (`python -m vlm_vad sanity-check`) | Đã làm |
+| Pipeline: caption, chấm điểm, làm mịn, chạy tiếp khi bị ngắt | Chạy được bằng Ollama, mới thử trên clip tổng hợp |
+| Prompt phân loại 13 lớp bất thường của UCF-Crime | Đã có |
+| Công cụ chạy nhiều video, tạo nhãn UCF-Crime, kế hoạch ablation 5 cấu hình | Có công cụ, chưa chạy trên benchmark |
+| Đánh giá AUC/AP trên UCF-Crime | Chưa làm |
+| Tái lập LAVAD, VadCLIP; dùng điểm làm nhãn giả để huấn luyện VadCLIP | Chưa làm |
+| Mở rộng XD-Violence, thêm âm thanh (tùy chọn) | Chưa làm |
 | Demo Gradio | Chưa làm (hiện chỉ có demo dòng lệnh) |
 
-Lưu ý: demo hiện tại chỉ để kiểm tra chương trình chạy đúng, chưa phải kết quả khoa học. Điểm bất thường do model tự đưa ra, chưa hiệu chuẩn thành xác suất. Nhánh Hugging Face/Colab chưa chạy thử. Chi tiết trong [VERIFICATION.md](VERIFICATION.md).
+Lưu ý:
+- Chưa có kết quả AUC/AP của phương pháp. Clip demo chỉ dùng để kiểm tra code chạy đúng, không đánh giá được khả năng nhận ra bạo lực hay tai nạn.
+- Điểm bất thường là mức do model đưa ra (càng cao càng bất thường), chưa hiệu chuẩn thành xác suất.
+- Đã kiểm chứng trên Windows, Python 3.12, GPU NVIDIA RTX 5060 Ti 16 GB. Chưa thử trên máy chỉ có CPU.
+- Nhánh Hugging Face và notebook Colab chưa chạy thử.
+
+Chi tiết trong [VERIFICATION.md](VERIFICATION.md).
 
 ## Cài đặt
 
@@ -45,6 +50,8 @@ ollama pull qwen2.5:3b
 
 ## Chạy
 
+Bật Ollama, rồi chạy với video của bạn:
+
 ```
 .\.venv\Scripts\python.exe scripts/demo.py --config configs/local_ollama.yaml --video data/my_video.mp4
 ```
@@ -57,11 +64,11 @@ Trên Ubuntu/WSL 2:
 bash scripts/run_ubuntu.sh --video data/video_test.mp4
 ```
 
-Xem thêm [CHAY_NHANH.md](CHAY_NHANH.md) và [UBUNTU.md](UBUNTU.md). Bản cài sẵn cho Windows (có Python, Ollama và model) để ở [Releases](https://github.com/hnganhdayy/VLM-VAD/releases).
+Xem thêm [CHAY_NHANH.md](CHAY_NHANH.md) và [UBUNTU.md](UBUNTU.md). Ví dụ kết quả nằm trong `examples/`.
 
 ## Đánh giá
 
-Có sẵn lệnh chạy nhiều video (bị ngắt thì chạy tiếp được), tính AUC/AP, tạo nhãn UCF-Crime và so sánh các cấu hình ablation. Cách dùng ở [docs/USAGE.md](docs/USAGE.md), kế hoạch baseline ở [docs/BASELINES.md](docs/BASELINES.md).
+Có sẵn các lệnh con trong `python -m vlm_vad`: `infer`, `run` (nhiều video), `evaluate` (AUC/AP toàn cục), `plot`, `sanity-check`, `make-manifest`. Cách dùng ở [docs/USAGE.md](docs/USAGE.md), kế hoạch thí nghiệm ở [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), baseline ở [docs/BASELINES.md](docs/BASELINES.md).
 
 Chạy kiểm thử:
 
@@ -71,16 +78,17 @@ Chạy kiểm thử:
 
 ## Cấu trúc
 
-- `scripts/demo.py`: chạy một video
-- `vlm_vad/`: code chính (đọc video, kết nối model, pipeline, prompt, tính AUC/AP)
-- `configs/`: cấu hình model
-- `examples/`: kết quả mẫu
+- `scripts/`: các lệnh chạy (demo, đánh giá, ablation, tạo nhãn UCF-Crime)
+- `vlm_vad/`: code chính (đọc video, kết nối model, pipeline, prompt, metrics)
+- `configs/`: cấu hình model và tham số
+- `examples/`: clip và kết quả mẫu
 - `tests/`: kiểm thử
+- `docs/`: tài liệu chi tiết
 
-Repo không chứa video gốc của UCF-Crime hay XD-Violence. Tập dữ liệu cần tải riêng từ nguồn chính thức.
+Repo không chứa dữ liệu UCF-Crime hay XD-Violence. Tập dữ liệu cần tải riêng từ nguồn chính thức và đặt trong `data/` (thư mục này không được đưa lên Git).
 
 ## Tham khảo
 
 [Đề cương NCKH](https://docs.google.com/document/d/1SNYo3ucxi7CAIBIFQHCN9CzX6eVhK51Z/edit), [LAVAD](https://github.com/lucazanella/lavad), [VadCLIP](https://github.com/nwpu-zxr/VadCLIP), [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct). Danh sách đầy đủ trong `references.bib`.
 
-Code dùng giấy phép MIT. Model và thư viện đi kèm giữ giấy phép riêng (xem `third_party/`).
+Code dùng giấy phép MIT. Model, Ollama và thư viện đi kèm giữ giấy phép riêng (xem `third_party/`).
