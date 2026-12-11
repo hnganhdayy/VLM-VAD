@@ -57,7 +57,7 @@ Có sẵn lệnh chạy nhiều video, tính AUC/AP, tạo nhãn UCF-Crime và s
 - Chưa đánh giá đầy đủ trên UCF-Crime và XD-Violence. Demo hiện tại chỉ để kiểm tra code chạy được.
 - Điểm bất thường do model tự đưa ra, chưa hiệu chuẩn.
 - Nhánh Hugging Face/Colab chưa chạy thử.
-- Ý tưởng lấy từ LAVAD nhưng chưa phải bản tái lập đầy đủ.
+- Ý tưởng lấy từ LAVAD nhưng chưa phải bản đầy đủ.
 
 Chi tiết trong [VERIFICATION.md](VERIFICATION.md).
 
