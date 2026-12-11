@@ -73,12 +73,5 @@ Có lệnh chạy nhiều video, chạy tiếp khi bị ngắt, đánh giá AUC/
 
 Bản hiện tại đã chạy thử bằng Ollama và qua 18 kiểm thử. Chưa đánh giá trên toàn bộ UCF-Crime/XD-Violence; demo hình học chỉ kiểm tra chương trình chạy được. Điểm là mức bất thường do model đưa ra, không phải xác suất đã được hiệu chuẩn. Nhánh Hugging Face/Colab chưa chạy kiểm chứng. Xem [VERIFICATION.md](VERIFICATION.md).
 
-## Tài liệu tham khảo
 
-- [Đề cương NCKH](https://docs.google.com/document/d/1SNYo3ucxi7CAIBIFQHCN9CzX6eVhK51Z/edit)
-- [LAVAD](https://github.com/lucazanella/lavad), [VadCLIP](https://github.com/nwpu-zxr/VadCLIP)
-- [Qwen2.5-VL](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
 
-Pipeline này lấy ý tưởng từ LAVAD, chưa phải bản tái lập đầy đủ của bài báo. Kế hoạch baseline ở [docs/BASELINES.md](docs/BASELINES.md).
-
-Mã nguồn dự án dùng giấy phép MIT. Model, Ollama, Python và thư viện đi kèm giữ giấy phép riêng; thông tin model có trong `third_party/`.
