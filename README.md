@@ -6,22 +6,28 @@
 
 Mỗi lần chạy cho ra mô tả từng đoạn, điểm bất thường, các khoảng thời gian nên xem lại và đồ thị `score.png`.
 
+## Phân biệt xung đột và tai nạn giao thông
+
+[Hướng dẫn chạy video và đọc kết quả](EVENTS.md) · [Kết quả thử trên sáu video](PILOT.md)
+
+Trên máy Windows đã cấu hình Ubuntu, mở `REVIEW_UBUNTU.cmd`, chọn video và bấm Yes để xem lại bằng mô hình 7B. Nhánh này phân loại trực tiếp từng đoạn. Các lệnh bên dưới dành cho pipeline 3B.
+
 ## Tiến độ
 
 | Nội dung | Tình trạng |
 | --- | --- |
 | Khung đánh giá AUC mức frame và AP (`vlm_vad/metrics.py`) | Đã làm, có kiểm thử |
 | Kiểm tra random / oracle (`python -m vlm_vad sanity-check`) | Đã làm |
-| Pipeline: caption, chấm điểm, làm mịn, chạy tiếp khi bị ngắt | Chạy được bằng Ollama, mới thử trên clip tổng hợp |
+| Pipeline: caption, chấm điểm, làm mịn, chạy tiếp khi bị ngắt | Chạy được bằng Ollama, đã thử trên mẫu UCF-Crime nhỏ |
 | Prompt phân loại 13 lớp bất thường của UCF-Crime | Đã có |
-| Công cụ chạy nhiều video, tạo nhãn UCF-Crime, kế hoạch ablation 5 cấu hình | Có công cụ, chưa chạy trên benchmark |
-| Đánh giá AUC/AP trên UCF-Crime | Chưa làm |
+| Công cụ chạy nhiều video, tạo nhãn UCF-Crime, kế hoạch ablation 5 cấu hình | Đã thử một số cấu hình trên mẫu nhỏ |
+| Đánh giá AUC/AP trên UCF-Crime | Đã chạy thử, chưa đủ 290 video |
 | Tái lập LAVAD, VadCLIP; dùng điểm làm nhãn giả để huấn luyện VadCLIP | Chưa làm |
 | Mở rộng XD-Violence, thêm âm thanh (tùy chọn) | Chưa làm |
 | Demo Gradio | Chưa làm (hiện chỉ có demo dòng lệnh) |
 
 Lưu ý:
-- Chưa có kết quả AUC/AP của phương pháp. Clip demo chỉ dùng để kiểm tra code chạy đúng, không đánh giá được khả năng nhận ra bạo lực hay tai nạn.
+- Clip demo chỉ dùng để kiểm tra code chạy đúng, không đánh giá được khả năng nhận ra bạo lực hay tai nạn.
 - Điểm bất thường là mức do model đưa ra (càng cao càng bất thường), chưa hiệu chuẩn thành xác suất.
 - Đã kiểm chứng trên Windows, Python 3.12, GPU NVIDIA RTX 5060 Ti 16 GB. Chưa thử trên máy chỉ có CPU.
 - Nhánh Hugging Face và notebook Colab chưa chạy thử.

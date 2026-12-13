@@ -25,6 +25,7 @@ class Config:
     num_ctx: int = 8192
     caption_prompt: str = "caption"
     score_prompt: str = "taxonomy"
+    visual_review: bool = False
 
     def validate(self):
         for name in (
@@ -38,7 +39,7 @@ class Config:
         ):
             if type(getattr(self, name)) is not int:
                 raise ValueError(f"{name} must be an integer")
-        for name in ("allow_remote", "load_in_4bit"):
+        for name in ("allow_remote", "load_in_4bit", "visual_review"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name} must be a boolean")
         if self.backend not in ("ollama", "openai", "huggingface"):
@@ -53,8 +54,20 @@ class Config:
             raise ValueError("smoothing_window must be positive odd; threshold must be in [0,1]")
         if not 64 <= self.max_new_tokens <= 4096 or self.num_ctx < 1024:
             raise ValueError("Invalid token budget")
-        if self.caption_prompt != "caption" or self.score_prompt not in ("taxonomy", "generic"):
+        if self.caption_prompt not in (
+            "caption",
+            "caption_evidence",
+            "caption_brief",
+        ) or self.score_prompt not in (
+            "taxonomy",
+            "generic",
+            "taxonomy_evidence",
+        ):
             raise ValueError("Unknown prompt preset")
+        if self.visual_review and (
+            self.backend != "ollama" or self.text_model != self.vision_model
+        ):
+            raise ValueError("Visual review needs one Ollama vision model for both stages")
         if self.backend != "huggingface":
             url = urlparse(self.base_url)
             if (

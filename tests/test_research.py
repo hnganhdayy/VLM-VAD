@@ -177,3 +177,101 @@ def test_ucf_annotation_indexing():
     )
     with pytest.raises(ValueError):
         module.intervals_to_labels(["0", "5"], 4, "zero-based-half-open")
+
+
+def test_review_receives_original_images_without_label(video, tmp_path):
+    class Reviewer(TestBackend):
+        def generate(self, kind, prompt, **kwargs):
+            if kind == "text":
+                assert len(kwargs["images"]) == 4
+                assert "test.avi" not in prompt
+                assert "Review the actual target images" in prompt
+            return super().generate(kind, prompt, **kwargs)
+
+    cfg = replace(
+        Config(),
+        visual_review=True,
+        text_model=Config().vision_model,
+        caption_prompt="caption_brief",
+        score_prompt="taxonomy_evidence",
+    )
+    backend = Reviewer()
+    run(video, cfg, tmp_path / "review", backend=backend)
+    assert backend.calls == 2
+    with pytest.raises(ValueError, match="Visual review"):
+        replace(cfg, text_model="text-only").validate()
+
+
+def test_review_never_reuses_plain_scores(video, tmp_path):
+    cfg = replace(Config(), text_model=Config().vision_model)
+    run(video, cfg, tmp_path / "plain", backend=TestBackend())
+    with pytest.raises(ValueError, match="Incompatible"):
+        run(
+            video,
+            replace(cfg, visual_review=True),
+            tmp_path / "plain",
+            resume=True,
+            backend=TestBackend(),
+        )
+
+
+def test_distinct_events_do_not_merge():
+    from vlm_vad.events import event_intervals
+
+    segments = [
+        dict(start=i, end=i + 1, category=cat, score=0.8, reason="visible")
+        for i, cat in enumerate(["Assault", "Fighting", "RoadAccidents"])
+    ]
+    assert [(e["start"], e["end"]) for e in event_intervals(segments, 0.65)] == [(0, 2), (2, 3)]
+
+
+@pytest.mark.parametrize("layout, count", [("grid", 1), ("sequence", 9), ("short", 1)])
+def test_event_inputs_and_resume(video, tmp_path, layout, count):
+    from vlm_vad.events import classify, group
+
+    class Visual(TestBackend):
+        def generate(self, kind, prompt, **kwargs):
+            self.calls += 1
+            assert kind == "vision" and len(kwargs["images"]) == count
+            assert "test.avi" not in prompt
+            return {"text": json.dumps(dict(reason="fixture", category="RoadAccidents", score=0.8))}
+
+    cfg = replace(Config(), frames_per_segment=4 if layout == "short" else 9, smoothing_window=1)
+    backend = Visual()
+    args = (video[0]["video_path"], "test", cfg, backend, tmp_path)
+    for _ in range(2):
+        result = classify(*args, layout)
+        assert group(result["events"][0]["category"]) == "Traffic"
+    assert backend.calls == 1
+    with pytest.raises(ValueError, match="settings changed"):
+        classify(*args, "sequence" if layout == "grid" else "grid")
+
+
+def test_normalized_camera_region(video):
+    from vlm_vad.video import sample_segment
+
+    path = video[0]["video_path"]
+    images, _, _ = sample_segment(path, 0, 1, 2, 64, (0, 0, 0.5, 0.25))
+    assert images[0].size == (32, 16)
+    with pytest.raises(ValueError, match="ROI"):
+        sample_segment(path, 0, 1, 2, 64, (0.5, 0.5, 0.4, 1))
+
+
+def test_event_region_reaches_model(video, tmp_path):
+    from vlm_vad.events import classify
+
+    class CropBackend(TestBackend):
+        def generate(self, kind, prompt, **kwargs):
+            assert kwargs["images"][0].size == (96, 48)
+            return {"text": json.dumps(dict(category="Normal", score=0.1, reason="fixture"))}
+
+    args = (
+        video[0]["video_path"],
+        "camera",
+        replace(Config(), frames_per_segment=9),
+        CropBackend(),
+        tmp_path,
+    )
+    classify(*args, roi=(0, 0, 0.5, 0.25))
+    with pytest.raises(ValueError, match="settings changed"):
+        classify(*args)

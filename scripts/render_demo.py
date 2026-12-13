@@ -38,26 +38,36 @@ def render(video, prediction, output):
             canvas = cv2.copyMakeBorder(
                 frame, 0, 100, 0, 0, cv2.BORDER_CONSTANT, value=(32, 32, 32)
             )
+            if result.get("roi"):
+                x1, y1, x2, y2 = [
+                    round(value * size)
+                    for value, size in zip(result["roi"], (width, height, width, height))
+                ]
+                cv2.rectangle(canvas, (x1, y1), (x2 - 1, y2 - 1), (30, 215, 255), 2)
             line = f"{time:5.1f}s | score {segment['score']:.2f} | {segment['category']}"
             cv2.putText(
                 canvas,
                 line,
                 (15, height + 28),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.55,
+                min(0.55, (width - 30) / max(1, cv2.getTextSize(line, 0, 1, 1)[0][0])),
                 (240, 240, 240),
                 1,
                 cv2.LINE_AA,
             )
             cv2.rectangle(canvas, (15, height + 43), (width - 15, height + 55), (75, 75, 75), -1)
             score_width = int((width - 30) * segment["score"])
+            if segment["score"] >= result["config"]["threshold"]:
+                cv2.putText(
+                    canvas, "REVIEW", (max(5, width - 95), height + 81), 0, 0.52, (60, 125, 255), 2
+                )
             if score_width:
                 cv2.rectangle(
                     canvas, (15, height + 43), (15 + score_width, height + 55), (70, 160, 230), -1
                 )
             cv2.putText(
                 canvas,
-                "Model output - synthetic demo, not a benchmark",
+                "Model prediction",
                 (15, height + 81),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.42,

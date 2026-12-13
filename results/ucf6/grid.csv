@@ -1,0 +1,7 @@
+video,reference,prediction,start,end,peak,matched
+Normal_Videos_881_x264,Normal,NoAlert,0,5,0.1,True
+Normal_Videos_345_x264,Normal,NoAlert,0,5,0.1,True
+Fighting018_x264,Conflict,Conflict,5,10,0.8,True
+Fighting033_x264,Conflict,Conflict,20,25,0.8,True
+RoadAccidents021_x264,Traffic,NoAlert,0,5,0.1,False
+RoadAccidents128_x264,Traffic,Other,5,10,0.65,False

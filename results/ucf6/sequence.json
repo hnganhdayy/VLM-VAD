@@ -1,0 +1,94 @@
+{
+  "roc_auc": 0.38000536400379226,
+  "average_precision": 0.2062114061099427,
+  "frames": 3647,
+  "positive_frames": 784,
+  "positive_ratio": 0.21497120921305182,
+  "aggregation": "global_frame_level",
+  "score_type": "smoothed",
+  "videos": 6,
+  "manifest_sha256": "7ab6f5a87d5d4ceb0f8fb6f84cafd8b3da6d67a50121426019281b845f1b69c9",
+  "evaluated_video_ids": [
+    "Normal_Videos_881_x264",
+    "Normal_Videos_345_x264",
+    "Fighting018_x264",
+    "Fighting033_x264",
+    "RoadAccidents021_x264",
+    "RoadAccidents128_x264"
+  ],
+  "details": [
+    {
+      "video_id": "Normal_Videos_881_x264",
+      "frames": 224,
+      "positive_frames": 0,
+      "label_sha256": "d6adcf9a585c5d3a125fef60ffc8ac6141406026f631de7875afb8abf36c0d43",
+      "score_sha256": "a3e4a7ef0505fcb2ebfe24de02dfa267c218591559470209b66028e82bfe9f79",
+      "per_video_metrics": null
+    },
+    {
+      "video_id": "Normal_Videos_345_x264",
+      "frames": 209,
+      "positive_frames": 0,
+      "label_sha256": "401b70cfb4393ccc1de81753c0e55ee5a6f17fcc5c64405ca3630808cb66a37d",
+      "score_sha256": "18326bc03a1ed0c5fb17ec4d7c9b4619ccb1cc75604f6281cee7945fc36b89b4",
+      "per_video_metrics": null
+    },
+    {
+      "video_id": "Fighting018_x264",
+      "frames": 1389,
+      "positive_frames": 341,
+      "label_sha256": "f084a6ade8b3c2078f10f98119f54a8249ddf1d70f10fe21dfb3bef3378878e4",
+      "score_sha256": "2d349f1be1123439ec013f6546a48ba1b17eb6353ad984e0a83b8b415108ab63",
+      "per_video_metrics": {
+        "roc_auc": 0.3568702290076336,
+        "average_precision": 0.2455003559589386,
+        "frames": 1389,
+        "positive_frames": 341,
+        "positive_ratio": 0.24550035997120231
+      }
+    },
+    {
+      "video_id": "Fighting033_x264",
+      "frames": 1105,
+      "positive_frames": 271,
+      "label_sha256": "00b645d0a59d678991f3d4c3b58af85b3dfbcb957299f8becefdff30d716cc89",
+      "score_sha256": "e5dad15cb8b30511d1d257518db1ac511c724296f808e9d79c1b5687e364f18c",
+      "per_video_metrics": {
+        "roc_auc": 0.5666994080012743,
+        "average_precision": 0.37988114786892435,
+        "frames": 1105,
+        "positive_frames": 271,
+        "positive_ratio": 0.24524886877828053
+      }
+    },
+    {
+      "video_id": "RoadAccidents021_x264",
+      "frames": 155,
+      "positive_frames": 61,
+      "label_sha256": "0e734c0c81e5b36334bafb27fb043a2d1d322f9e328a2c5227d12f03f872fd59",
+      "score_sha256": "e0166347b3d5fe8fbec825e5f5dcab07b6ceaa8e18d1d6e3ee227745cab64427",
+      "per_video_metrics": {
+        "roc_auc": 0.5265957446808511,
+        "average_precision": 0.40666666626930237,
+        "frames": 155,
+        "positive_frames": 61,
+        "positive_ratio": 0.3935483870967742
+      }
+    },
+    {
+      "video_id": "RoadAccidents128_x264",
+      "frames": 565,
+      "positive_frames": 111,
+      "label_sha256": "5606bd13592d10669896001a57533db557250cdd1d9fed4759653713bad59e12",
+      "score_sha256": "51133dc2f08a9f676a5c63a57fdb2fa422647293d07f3ebd836488c648029a5c",
+      "per_video_metrics": {
+        "roc_auc": 0.3232428463705997,
+        "average_precision": 0.1622357392837277,
+        "frames": 565,
+        "positive_frames": 111,
+        "positive_ratio": 0.19646017699115045
+      }
+    }
+  ],
+  "label_set_fingerprint": "9057559927972758418e07e63fed8117b2b285757c84779d195bda299c9bf251"
+}

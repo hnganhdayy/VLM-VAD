@@ -166,11 +166,15 @@ def caption_video(row, config, backend, output, resume, captions_from=None):
     return artifact
 
 
-def score_video(captions, config, backend, output, resume):
+def score_video(captions, config, backend, output, resume, video_path=None):
     video_id = captions["video_id"]
     if not captions.get("complete"):
         raise ValueError(f"Incomplete captions for {video_id}")
     text_prompt = prompt(config.score_prompt)
+    if config.visual_review:
+        text_prompt += "\n" + prompt("review")
+        if not video_path or file_hash(video_path) != captions["signature"]["video_sha256"]:
+            raise ValueError("Source changed before visual review")
     signature = {
         "captions": fingerprint(captions),
         "model": backend.identity("text"),
@@ -207,6 +211,18 @@ def score_video(captions, config, backend, output, resume):
             for j in range(max(0, i - r), min(len(segments), i + r + 1))
         ]
         query = text_prompt + "\nOBSERVATIONS_JSON:\n" + json.dumps(context, ensure_ascii=False)
+        images = None
+        if config.visual_review:
+            target = segments[i]
+            images, indices, _ = sample_segment(
+                video_path,
+                target["start"],
+                target["end"],
+                config.frames_per_segment,
+                config.image_size,
+            )
+            if indices != target["frame_indices"]:
+                raise ValueError("Visual review sampling differs from captions")
         attempts = []
         for attempt in range(2):
             answer = backend.generate(
@@ -218,6 +234,7 @@ def score_video(captions, config, backend, output, resume):
                     else ""
                 ),
                 structured=True,
+                images=images,
             )
             attempts.append(answer)
             try:
@@ -328,7 +345,7 @@ def run(rows, config, output, resume=False, stage="all", captions_from=None, bac
                         "prompt"
                     ) != prompt(config.caption_prompt):
                         raise ValueError("Caption model or prompt changed; use a new run")
-                scores = score_video(captions, config, backend, output, resume)
+                scores = score_video(captions, config, backend, output, resume, row["video_path"])
                 finalize(scores, config, output)
         state.update(status="completed" if stage != "caption" else "captioned")
     except BaseException as exc:

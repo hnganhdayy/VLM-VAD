@@ -21,7 +21,7 @@ def inspect_video(path):
         cap.release()
 
 
-def sample_segment(path, start, end, count, max_size):
+def sample_segment(path, start, end, count, max_size, roi=None):
     cap = cv2.VideoCapture(str(path))
     images, frame_ids, times = [], [], []
     try:
@@ -40,6 +40,16 @@ def sample_segment(path, start, end, count, max_size):
             if not ok:
                 raise ValueError(f"Failed to read frame {index} in {path}")
             image = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            if roi is not None:
+                left, top, right, bottom = roi
+                if not (0 <= left < right <= 1 and 0 <= top < bottom <= 1):
+                    raise ValueError(
+                        "ROI must satisfy 0 <= left < right <= 1 and 0 <= top < bottom <= 1"
+                    )
+                box = tuple(round(v * side) for v, side in zip(roi, image.size * 2))
+                image = image.crop(box)
+                if min(image.size) < 2:
+                    raise ValueError("ROI too small")
             image.thumbnail((max_size, max_size))
             images.append(image)
             frame_ids.append(index)

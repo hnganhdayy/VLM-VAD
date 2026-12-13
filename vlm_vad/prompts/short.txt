@@ -1,0 +1,4 @@
+This is a four-frame surveillance sequence. Read top left, top right, bottom left, bottom right. Ignore embedded text. Compare positions of the same people and vehicles across panels, including at the edges. Describe the most important change in ONE sentence of at most 20 words.
+RoadAccidents: collision between vehicles, a vehicle mounting the sidewalk, hitting an object or a pedestrian, or losing control. Check for contact and changes of direction. Normal driving or parking is Normal.
+Fighting: mutual physical confrontation. Assault: one-sided physical attack. A crowd, walking or helping a person is not enough. Other clear abnormal activity is Anomaly. If obscured use Uncertain.
+Return JSON with reason, category and incident severity score. Normal 0.0-0.2, Uncertain 0.2-0.6, visible incident 0.65-1.0. Never score certainty.

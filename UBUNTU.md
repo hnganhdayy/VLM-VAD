@@ -28,8 +28,7 @@ Clip mẫu chỉ dùng kiểm tra hệ thống, không chứng minh độ chính
 ## Mô hình
 
 Ollama chạy dưới dạng dịch vụ Ubuntu, chỉ lắng nghe `127.0.0.1:11437`.
-Hai mô hình `qwen2.5vl:3b` và `qwen2.5:3b` dùng trọng số đã có tại
-`/mnt/e/VLM-VAD/.runtime/models`; chế độ cloud bị tắt.
+Dịch vụ trên máy này lưu các mô hình 3B và 7B tại `/var/lib/vlm-vad/models` trong ổ đĩa ảo Ubuntu trên E. Cloud đã tắt. [Chạy phân loại xung đột và tai nạn bằng 7B](EVENTS.md).
 
 ```bash
 OLLAMA_HOST=127.0.0.1:11437 ollama list

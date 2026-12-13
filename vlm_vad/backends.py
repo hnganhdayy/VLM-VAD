@@ -67,7 +67,7 @@ class HTTPBackend:
                 },
             }
             if structured:
-                payload["format"] = "json"
+                payload["format"] = structured if isinstance(structured, dict) else "json"
             route = "/api/chat"
         else:
             content = [{"type": "text", "text": prompt}]
