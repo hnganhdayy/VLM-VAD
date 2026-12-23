@@ -19,7 +19,7 @@ def load_encoder(path):
     return ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
 
 
-def features(path, encoder, span=None):
+def features(path, encoder, span=None, return_frames=False):
     cap = cv2.VideoCapture(str(path))
     try:
         n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -49,6 +49,8 @@ def features(path, encoder, span=None):
         ]
     )
     z /= np.maximum(np.linalg.norm(z, axis=1, keepdims=True), 1e-8)
+    if return_frames:
+        return z, n
     return np.concatenate([z.mean(0), z.std(0)])
 
 

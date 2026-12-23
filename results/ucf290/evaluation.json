@@ -1,0 +1,104 @@
+{
+  "video_count": 290,
+  "model_sha256": "df45a4fcf58e65c53b8cae6b2f7779f9e2c747e56ce5c7627af6fb8f1a026e5e",
+  "frame_metrics": {
+    "whole": {
+      "roc_auc": 0.7715004186037555,
+      "average_precision": 0.16259562562968313,
+      "frames": 1111808,
+      "positive_frames": 84338,
+      "positive_ratio": 0.0758566227262261
+    },
+    "four": {
+      "roc_auc": 0.7804567221059793,
+      "average_precision": 0.16877003986017802,
+      "frames": 1111808,
+      "positive_frames": 84338,
+      "positive_ratio": 0.0758566227262261
+    },
+    "four_smooth": {
+      "roc_auc": 0.7723844832956829,
+      "average_precision": 0.16204484755996498,
+      "frames": 1111808,
+      "positive_frames": 84338,
+      "positive_ratio": 0.0758566227262261
+    },
+    "eight": {
+      "roc_auc": 0.7794682919816996,
+      "average_precision": 0.16979109567195727,
+      "frames": 1111808,
+      "positive_frames": 84338,
+      "positive_ratio": 0.0758566227262261
+    },
+    "eight_smooth": {
+      "roc_auc": 0.776515172364868,
+      "average_precision": 0.16576843259616314,
+      "frames": 1111808,
+      "positive_frames": 84338,
+      "positive_ratio": 0.0758566227262261
+    }
+  },
+  "clipped_end_frames": {
+    "Arson011_x264.mp4": 1,
+    "Arson016_x264.mp4": 1,
+    "Explosion033_x264.mp4": 2,
+    "Fighting003_x264.mp4": 1,
+    "Shooting015_x264.mp4": 2
+  },
+  "named_classes": [
+    "Normal",
+    "Conflict",
+    "Traffic"
+  ],
+  "classification_count": 178,
+  "confusion": [
+    [
+      82,
+      20,
+      48
+    ],
+    [
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      23
+    ]
+  ],
+  "report": {
+    "Normal": {
+      "precision": 1.0,
+      "recall": 0.5466666666666666,
+      "f1-score": 0.7068965517241379,
+      "support": 150.0
+    },
+    "Conflict": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1-score": 0.3333333333333333,
+      "support": 5.0
+    },
+    "Traffic": {
+      "precision": 0.323943661971831,
+      "recall": 1.0,
+      "f1-score": 0.48936170212765956,
+      "support": 23.0
+    },
+    "accuracy": 0.6179775280898876,
+    "macro avg": {
+      "precision": 0.507981220657277,
+      "recall": 0.8488888888888889,
+      "f1-score": 0.5098638623950436,
+      "support": 178.0
+    },
+    "weighted avg": {
+      "precision": 0.8901724956480457,
+      "recall": 0.6179775280898876,
+      "f1-score": 0.6682947672709186,
+      "support": 178.0
+    }
+  }
+}

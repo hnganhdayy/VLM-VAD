@@ -1,5 +1,9 @@
 # VLM-VAD
 
+[Kết quả UCF-Crime và lệnh chạy ablation](EXPERIMENTS.md) · [Bảng điểm 290 video](results/ucf290/evaluation.json)
+
+Với 16 ảnh mỗi video và 8 đoạn, bộ phân loại CLIP đạt ROC-AUC 0,779 và AP 0,170 theo khung hình trên 290 video. Trong 178 video thuộc ba nhóm đã học, mô hình phân loại đúng 110 và báo nhầm 68/150 video bình thường. Thử nghiệm Qwen A0–A4 dùng riêng sáu video.
+
 Phân loại video giám sát thành bình thường, xung đột hoặc tai nạn giao thông. Bộ phân loại hồi quy logistic học trên đặc trưng CLIP cố định. Nhánh Qwen riêng giúp xem lại từng đoạn theo thời gian.
 
 [Chạy thử, huấn luyện và giải thích kết quả](TRAINING.md) · [Thử nghiệm trên 40 video mới](results/supervised/audit.json) · [Đối chứng Qwen](results/paired/comparison.json)
@@ -29,7 +33,7 @@ Trên máy Windows đã cấu hình Ubuntu, mở `REVIEW_UBUNTU.cmd`, chọn vid
 | Pipeline: caption, chấm điểm, làm mịn, chạy tiếp khi bị ngắt | Chạy được bằng Ollama, đã thử trên mẫu UCF-Crime nhỏ |
 | Prompt phân loại 13 lớp bất thường của UCF-Crime | Đã có |
 | Công cụ chạy nhiều video, tạo nhãn UCF-Crime, kế hoạch ablation 5 cấu hình | Đã thử một số cấu hình trên mẫu nhỏ |
-| Đánh giá AUC/AP trên UCF-Crime | Đã chạy thử, chưa đủ 290 video |
+| Đánh giá AUC/AP trên UCF-Crime | Đã chạy 5 cấu hình CLIP trên 290 video. Qwen mới chạy thăm dò |
 | Tái lập LAVAD, VadCLIP; dùng điểm làm nhãn giả để huấn luyện VadCLIP | Chưa làm |
 | Mở rộng XD-Violence, thêm âm thanh (tùy chọn) | Chưa làm |
 | Demo Gradio | Chưa làm (hiện chỉ có demo dòng lệnh) |
