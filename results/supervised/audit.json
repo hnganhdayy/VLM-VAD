@@ -1,0 +1,56 @@
+{
+  "Normal": {
+    "precision": 1.0,
+    "recall": 0.55,
+    "f1-score": 0.7096774193548387,
+    "support": 20.0
+  },
+  "Conflict": {
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "f1-score": 0.5,
+    "support": 1.0
+  },
+  "Traffic": {
+    "precision": 0.7307692307692307,
+    "recall": 1.0,
+    "f1-score": 0.8444444444444444,
+    "support": 19.0
+  },
+  "accuracy": 0.775,
+  "macro avg": {
+    "precision": 0.6880341880341879,
+    "recall": 0.85,
+    "f1-score": 0.6847072879330943,
+    "support": 40.0
+  },
+  "weighted avg": {
+    "precision": 0.8554487179487179,
+    "recall": 0.775,
+    "f1-score": 0.7684498207885305,
+    "support": 40.0
+  },
+  "classes": [
+    "Normal",
+    "Conflict",
+    "Traffic"
+  ],
+  "matrix": [
+    [
+      11,
+      2,
+      7
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      19
+    ]
+  ],
+  "model_sha256": "df45a4fcf58e65c53b8cae6b2f7779f9e2c747e56ce5c7627af6fb8f1a026e5e"
+}

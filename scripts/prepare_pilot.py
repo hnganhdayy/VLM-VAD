@@ -47,7 +47,10 @@ if len(ann) != 290:
 chosen = []
 parser = argparse.ArgumentParser()
 parser.add_argument("--events", action="store_true")
+parser.add_argument("--extra", action="store_true", help="Take the next two files per event group")
 args = parser.parse_args()
+if args.extra and not args.events:
+    parser.error("--extra needs --events")
 for key, n in (
     [("Testing_Normal", 2), ("/Fighting/", 2), ("/RoadAccidents/", 2)]
     if args.events
@@ -67,7 +70,8 @@ for key, n in (
         and not any(a in x["rfilename"] for a in ["Robbery102", "Burglary079", "Videos_722"])
     ]
     print(key, len(opts), flush=True)
-    chosen += sorted(opts, key=lambda x: x["size"])[:n]
+    offset = n if args.extra else 0
+    chosen += sorted(opts, key=lambda x: x["size"])[offset : offset + n]
 rows = []
 for x in chosen:
     name = Path(x["rfilename"]).name
@@ -108,7 +112,9 @@ for x in chosen:
     rows.append([dest.stem, name, dest.stem + ".npy", "dev"])
 if len(rows) != 6:
     raise ValueError("Incomplete pilot")
-with (root / ("events.csv" if args.events else "pilot.csv")).open("w", newline="") as f:
+with (root / ("extra.csv" if args.extra else "events.csv" if args.events else "pilot.csv")).open(
+    "w", newline=""
+) as f:
     w = csv.writer(f)
     w.writerow(
         ["video_id", "video_path", "label_path", "split"] + (["event_group"] if args.events else [])

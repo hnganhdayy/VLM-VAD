@@ -26,7 +26,9 @@ SCHEMA = {
 def classify(path, key, cfg, backend, out, layout="grid", roi=None):
     out = Path(out)
     meta = inspect_video(path)
-    task = prompt({"grid": "events", "sequence": "sequence", "short": "short"}[layout])
+    task = prompt(
+        {"grid": "events", "sequence": "sequence", "short": "short", "motion": "events"}[layout]
+    )
     signature = {
         "sha256": file_hash(path),
         "model": backend.identity("vision"),
@@ -35,6 +37,8 @@ def classify(path, key, cfg, backend, out, layout="grid", roi=None):
         "layout": "3x3-v1" if layout == "grid" else f"{layout}-v1",
         "schema": SCHEMA,
     }
+    if layout == "motion" and roi is not None:
+        raise ValueError("Automatic motion selection cannot use a manual ROI")
     if roi is not None:
         signature["roi"] = list(roi)
     cache = out / "observations" / (key + ".json")
@@ -49,9 +53,16 @@ def classify(path, key, cfg, backend, out, layout="grid", roi=None):
         frames, indices, times = sample_segment(
             path, start, end, cfg.frames_per_segment, cfg.image_size, roi
         )
+        region = roi
+        if layout == "motion":
+            region = motion_box(frames)
+            if region:
+                frames, indices, times = sample_segment(
+                    path, start, end, cfg.frames_per_segment, cfg.image_size, region
+                )
         images = frames
         hint = ""
-        if layout in {"grid", "short"}:
+        if layout in {"grid", "short", "motion"}:
             side = 2 if layout == "short" else 3
             w, h = frames[0].size
             sheet = Image.new("RGB", (side * w, side * h))
@@ -93,6 +104,7 @@ def classify(path, key, cfg, backend, out, layout="grid", roi=None):
         segs.append(
             dict(
                 index=i,
+                region=region,
                 start=start,
                 end=end,
                 frame_indices=indices,
@@ -134,3 +146,30 @@ def group(cat):
         "RoadAccidents": "Traffic",
         "Anomaly": "Other",
     }.get(cat, cat)
+
+
+def motion_box(frames):
+    import cv2
+    import numpy as np
+
+    if len(frames) < 2:
+        return None
+    gray = [cv2.GaussianBlur(np.asarray(f.convert("L")), (5, 5), 0) for f in frames]
+    change = np.abs(np.diff(np.stack(gray).astype(np.int16), axis=0))
+    # Find the window with the largest change between two consecutive samples.
+    h, w = gray[0].shape
+    rh, rw = max(1, round(h * 0.4)), max(1, round(w * 0.62))
+    best = 0
+    box = None
+    for diff in change:
+        mask = (diff > 32).astype("uint8")
+        if mask.mean() > 0.45:
+            continue
+        t = cv2.integral(mask)
+        sums = t[rh:, rw:] - t[:-rh, rw:] - t[rh:, :-rw] + t[:-rh, :-rw]
+        y, x = map(int, np.unravel_index(sums.argmax(), sums.shape))
+        n = int(sums[y, x])
+        if n > best and n > 0.04 * rw * rh:
+            best = n
+            box = [x / w, y / h, (x + rw) / w, (y + rh) / h]
+    return box

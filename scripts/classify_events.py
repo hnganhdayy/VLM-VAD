@@ -20,7 +20,7 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--config", default="configs/ubuntu_review_7b.yaml")
     p.add_argument("--render", action="store_true")
-    p.add_argument("--layout", choices=["grid", "sequence", "short"], default="grid")
+    p.add_argument("--layout", choices=["grid", "sequence", "short", "motion"], default="grid")
     p.add_argument("--roi", nargs=4, type=float, metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"))
     a = p.parse_args()
     cfg = replace(

@@ -1,0 +1,66 @@
+{
+  "check_grid": {
+    "frames": 3647,
+    "positives": 784,
+    "roc_auc": 0.7206496770905358,
+    "ap": 0.429730761702789,
+    "total": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 2
+    },
+    "matched": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 0
+    }
+  },
+  "motion_a": {
+    "frames": 3647,
+    "positives": 784,
+    "roc_auc": 0.5301117084975799,
+    "ap": 0.23954512329227207,
+    "total": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 2
+    },
+    "matched": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 0
+    }
+  },
+  "grid_b": {
+    "frames": 7905,
+    "positives": 2674,
+    "roc_auc": 0.5436568743925911,
+    "ap": 0.39327329903763664,
+    "total": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 2
+    },
+    "matched": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 1
+    }
+  },
+  "motion_b": {
+    "frames": 7905,
+    "positives": 2674,
+    "roc_auc": 0.6304336154336805,
+    "ap": 0.500995876836889,
+    "total": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 2
+    },
+    "matched": {
+      "Normal": 2,
+      "Conflict": 2,
+      "Traffic": 2
+    }
+  }
+}

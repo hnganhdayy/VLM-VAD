@@ -275,3 +275,42 @@ def test_event_region_reaches_model(video, tmp_path):
     classify(*args, roi=(0, 0, 0.5, 0.25))
     with pytest.raises(ValueError, match="settings changed"):
         classify(*args)
+
+
+def test_motion_uses_image_changes_only():
+    from PIL import Image
+    from vlm_vad.events import motion_box
+
+    dark = Image.new("L", (100, 100), 0)
+    bright = Image.new("L", (100, 100), 255)
+    assert motion_box([dark, dark]) is None
+    assert motion_box([dark, bright]) is None
+    assert motion_box([dark]) is None
+    patch = dark.copy()
+    patch.paste(255, (75, 75, 95, 95))
+    left, top, right, bottom = motion_box([dark, patch])
+    assert 0 <= left < 0.75 < 0.95 <= right <= 1
+    assert 0 <= top < 0.75 < 0.95 <= bottom <= 1
+
+
+def test_motion_preserves_timing_and_cache(video, tmp_path):
+    from vlm_vad.events import classify
+
+    class Model(TestBackend):
+        def generate(self, kind, prompt, **kwargs):
+            return {"text": json.dumps(dict(reason="still", category="Normal", score=0.1))}
+
+    args = (
+        video[0]["video_path"],
+        "scene",
+        replace(Config(), frames_per_segment=9),
+        Model(),
+        tmp_path,
+    )
+    result = classify(*args, layout="motion")
+    assert result["segments"][0]["region"] is None
+    assert result["segments"][0]["end"] == 2
+    with pytest.raises(ValueError, match="settings changed"):
+        classify(*args, layout="grid")
+    with pytest.raises(ValueError, match="manual ROI"):
+        classify(*args, layout="motion", roi=[0, 0, 1, 1])

@@ -1,6 +1,14 @@
 # VLM-VAD
 
-Đề tài NCKH sinh viên năm học 2026 – 2027, nhóm Vision: phát hiện bất thường trong video bằng mô hình Vision-Language, theo hướng training-free (không huấn luyện trên dữ liệu bất thường), dùng VLM/LLM nhỏ chạy local.
+Phân loại video giám sát thành bình thường, xung đột hoặc tai nạn giao thông. Bộ phân loại hồi quy logistic học trên đặc trưng CLIP cố định. Nhánh Qwen riêng giúp xem lại từng đoạn theo thời gian.
+
+[Chạy thử, huấn luyện và giải thích kết quả](TRAINING.md) · [Thử nghiệm trên 40 video mới](results/supervised/audit.json) · [Đối chứng Qwen](results/paired/comparison.json)
+
+Máy Windows đã cấu hình WSL Ubuntu-24.04 có thể mở `REVIEW_UBUNTU.cmd` và chọn chế độ CLIP. Trọng số phân loại có sẵn trong `models/video_head.npz`. Khi chạy lần đầu trên máy mới, chương trình tải bộ mã hóa CLIP riêng.
+
+Dùng 48 video để học, 12 video chọn tham số. Sau lần thử ban đầu trên 12 clip, mô hình nhận đúng 31/40 video mới. Có 9/20 clip bình thường bị báo nhầm. Mô hình chỉ phân loại cả clip và chưa đủ cơ sở để cảnh báo tự động.
+
+## Nhánh Qwen không huấn luyện thêm
 
 Ý tưởng lấy từ LAVAD. Video được cắt thành các đoạn ngắn, mỗi đoạn lấy vài khung hình, VLM mô tả nội dung từng đoạn, LLM dựa trên mô tả (có xét cả đoạn lân cận) để chấm điểm bất thường và gán nhãn, sau đó điểm được làm mịn theo thời gian. Đề tài thay các model lớn của LAVAD bằng model nhỏ (Qwen2.5-VL 3B và Qwen2.5 3B qua Ollama) để xem đánh đổi giữa chi phí và hiệu năng.
 
@@ -10,7 +18,7 @@ Mỗi lần chạy cho ra mô tả từng đoạn, điểm bất thường, các
 
 [Hướng dẫn chạy video và đọc kết quả](EVENTS.md) · [Kết quả thử trên sáu video](PILOT.md)
 
-Trên máy Windows đã cấu hình Ubuntu, mở `REVIEW_UBUNTU.cmd`, chọn video và bấm Yes để xem lại bằng mô hình 7B. Nhánh này phân loại trực tiếp từng đoạn. Các lệnh bên dưới dành cho pipeline 3B.
+Trên máy Windows đã cấu hình Ubuntu, mở `REVIEW_UBUNTU.cmd`, chọn video và chọn chế độ toàn cảnh để xem lại bằng mô hình 7B. Nhánh này phân loại trực tiếp từng đoạn. Các lệnh bên dưới dành cho pipeline 3B.
 
 ## Tiến độ
 

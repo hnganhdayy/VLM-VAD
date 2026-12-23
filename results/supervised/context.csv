@@ -1,0 +1,17 @@
+video,event,inside,first_frame,stop_exclusive,prediction,score
+Fighting018_x264,Conflict,1,79,420,Conflict,0.4494803411220207
+Fighting018_x264,Conflict,0,420,1389,Conflict,0.4354051158069651
+Fighting033_x264,Conflict,1,569,840,Conflict,0.43101556138711067
+Fighting033_x264,Conflict,0,0,569,Conflict,0.41402435862820997
+RoadAccidents021_x264,Traffic,1,29,90,Traffic,0.4408687245965175
+RoadAccidents021_x264,Traffic,0,90,155,Traffic,0.4572653080861774
+RoadAccidents128_x264,Traffic,1,89,200,Traffic,0.4218570233474891
+RoadAccidents128_x264,Traffic,0,200,565,Traffic,0.4209070821765816
+Fighting042_x264,Conflict,1,289,1200,Conflict,0.4927455134676686
+Fighting042_x264,Conflict,0,1200,2237,Conflict,0.48965909899946847
+Fighting047_x264,Conflict,1,199,1830,Conflict,0.4246161488430145
+Fighting047_x264,Conflict,0,1830,4459,Conflict,0.41670326393112017
+RoadAccidents017_x264,Traffic,1,59,130,Traffic,0.5093248883021446
+RoadAccidents017_x264,Traffic,0,130,243,Traffic,0.5241900511520874
+RoadAccidents002_x264,Traffic,1,239,300,Traffic,0.41918416788369195
+RoadAccidents002_x264,Traffic,0,0,239,Traffic,0.38511304707724475

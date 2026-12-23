@@ -2,7 +2,7 @@
 
 ## Chạy một video trên máy đã cấu hình
 
-Mở `REVIEW_UBUNTU.cmd` trên Windows, chọn video trong máy rồi nhấn **Yes** để dùng Qwen2.5-VL 7B. **No** chạy thử nghiệm 3B tổng quát. Video gốc giữ nguyên. Cần WSL Ubuntu-24.04 và Ollama đang hoạt động. Lần đầu tải mô hình vào bộ nhớ có thể lâu.
+Mở `REVIEW_UBUNTU.cmd` trên Windows, chọn video trong máy rồi chọn chế độ toàn cảnh để dùng Qwen2.5-VL 7B. Danh sách cũng có mục 3B tổng quát và mục CLIP cho cả video. Video gốc giữ nguyên. Cần WSL Ubuntu-24.04. Chế độ Qwen cần thêm Ollama đang hoạt động. Lần đầu tải mô hình vào bộ nhớ có thể lâu.
 
 Hoặc lưu video ở `E:\VLM-VAD\data\camera.mp4` rồi gõ trong Ubuntu
 

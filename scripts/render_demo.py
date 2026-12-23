@@ -38,10 +38,11 @@ def render(video, prediction, output):
             canvas = cv2.copyMakeBorder(
                 frame, 0, 100, 0, 0, cv2.BORDER_CONSTANT, value=(32, 32, 32)
             )
-            if result.get("roi"):
+            region = segment.get("region", result.get("roi"))
+            if region:
                 x1, y1, x2, y2 = [
                     round(value * size)
-                    for value, size in zip(result["roi"], (width, height, width, height))
+                    for value, size in zip(region, (width, height, width, height))
                 ]
                 cv2.rectangle(canvas, (x1, y1), (x2 - 1, y2 - 1), (30, 215, 255), 2)
             line = f"{time:5.1f}s | score {segment['score']:.2f} | {segment['category']}"

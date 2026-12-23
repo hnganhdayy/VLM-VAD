@@ -1,0 +1,73 @@
+{
+  "classes": [
+    "Normal",
+    "Conflict",
+    "Traffic"
+  ],
+  "counts": {
+    "train": 48,
+    "val": 12,
+    "test": 12
+  },
+  "version": "clip-int8-center16-v1",
+  "validation_macro_f1": {
+    "1": 0.9153439153439153,
+    "10": 0.9153439153439153,
+    "100": 0.9153439153439153
+  },
+  "C": 1,
+  "model_sha256": "df45a4fcf58e65c53b8cae6b2f7779f9e2c747e56ce5c7627af6fb8f1a026e5e",
+  "correct": 12,
+  "accuracy": 1.0,
+  "matrix": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      4
+    ]
+  ],
+  "details": {
+    "Normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Conflict": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Traffic": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    }
+  },
+  "seconds": 77.379677872
+}
