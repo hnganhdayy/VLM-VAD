@@ -1,5 +1,9 @@
 # VLM-VAD
 
+[Ứng dụng Ubuntu, gán nhãn video và chạy VideoMAE](LOCAL.md)
+
+Trên cùng 40 video, CLIP phân loại đúng 31, VideoMAE đúng 26. Cả hai giữ nguyên bộ mã hóa. Ứng dụng dùng CLIP. [Xem dự đoán VideoMAE](results/videomae/extra.json).
+
 [Kết quả UCF-Crime và lệnh chạy ablation](EXPERIMENTS.md) · [Bảng điểm 290 video](results/ucf290/evaluation.json)
 
 Với 16 ảnh mỗi video và 8 đoạn, bộ phân loại CLIP đạt ROC-AUC 0,779 và AP 0,170 theo khung hình trên 290 video. Trong 178 video thuộc ba nhóm đã học, mô hình phân loại đúng 110 và báo nhầm 68/150 video bình thường. Thử nghiệm Qwen A0–A4 dùng riêng sáu video.
